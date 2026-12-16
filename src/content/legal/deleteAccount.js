@@ -15,7 +15,7 @@ const mail = (app, subjectWord) =>
 	`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${subjectWord} - ${app}`)}`;
 
 const tr = {
-	kicker: 'RecipeLink · FlickList · PomoTails · Mergen Studio',
+	kicker: `RecipeLink · FlickList · PomoTails · ${K.tr} · Mergen Studio`,
 	title: 'Hesap ve veri silme',
 	description: 'Mergen Interactive uygulamalarında hesabını ve verilerini nasıl silebileceğin.',
 	updated: LEGAL_UPDATED.tr,
@@ -71,7 +71,7 @@ const tr = {
 };
 
 const en = {
-	kicker: 'RecipeLink · FlickList · PomoTails · Mergen Studio',
+	kicker: `RecipeLink · FlickList · PomoTails · ${K.tr} · Mergen Studio`,
 	title: 'Account & data deletion',
 	description: 'How to delete your account and data in Mergen Interactive apps.',
 	updated: LEGAL_UPDATED.en,
