@@ -1,17 +1,19 @@
 // Gizlilik Politikası (tüm uygulamalar + bu site). Uygulamalara özel ayrıntılar 6. bölümdeki eklerde.
 // Bir uygulama yeni veri toplamaya başlarsa ilgili eki ve 8/10. bölümdeki tabloları güncelle.
-import { COMPANY, LEGAL_UPDATED } from '../site';
+import { COMPANY, KIDS_APP, LEGAL_UPDATED } from '../site';
 
 const p = (text) => ({ type: 'p', text });
 const ul = (items) => ({ type: 'ul', items });
 const h3 = (text) => ({ type: 'h3', text });
 const note = (text) => ({ type: 'note', text });
 const table = (head, rows) => ({ type: 'table', head, rows });
+const cap = (t) => t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1);
+const K = KIDS_APP;
 
 const tr = {
 	kicker: 'Mergen Interactive · Yasal',
 	title: 'Gizlilik Politikası',
-	description: 'Mergen Interactive uygulamalarının (RecipeLink, FlickList, Mergen Studio, PomoTails) ve bu sitenin kişisel verileri nasıl işlediği.',
+	description: `Mergen Interactive uygulamalarının (RecipeLink, FlickList, Mergen Studio, PomoTails, ${K.tr}) ve bu sitenin kişisel verileri nasıl işlediği.`,
 	updated: LEGAL_UPDATED.tr,
 	summary: {
 		title: 'Kısaca',
@@ -21,6 +23,7 @@ const tr = {
 			'Hesabını ve verilerini uygulamanın içinden ya da [Hesap ve veri silme](/delete-account) sayfasından istediğin zaman sildirebilirsin.',
 			'Sağlık, din, siyasi görüş gibi özel nitelikli kişisel veri, konum (GPS) ve rehber bilgisi **toplamıyoruz**.',
 			'Yapay zekâ özelliklerine ne gönderildiği aşağıda açıkça yazılı; RecipeLink bunu ilk kullanımda ayrıca sorar.',
+			`${cap(K.tr)} çocuklar için tasarlandı: velinin onayıyla açılır, çocuktan ad ya da iletişim bilgisi istemez, reklam göstermez; analitik yalnızca veli izin verirse çalışır ([ayrıntılar](#cocuklar)).`,
 			`Her soru ve talep için: [${COMPANY.email}](mailto:${COMPANY.email})`,
 		],
 	},
@@ -29,7 +32,7 @@ const tr = {
 			id: 'kapsam',
 			title: 'Kapsam ve veri sorumlusu',
 			blocks: [
-				p(`Bu politika; **${COMPANY.brand}** markasıyla sunulan mobil uygulamalar (**RecipeLink**, **FlickList**, geliştirme aşamasındaki **PomoTails**), web uygulaması **Mergen Studio** ve bu internet sitesi (birlikte "Hizmetler") için geçerlidir.`),
+				p(`Bu politika; **${COMPANY.brand}** markasıyla sunulan mobil uygulamalar (**RecipeLink**, **FlickList**, geliştirme aşamasındaki **PomoTails** ve **${K.tr}**), web uygulaması **Mergen Studio** ve bu internet sitesi (birlikte "Hizmetler") için geçerlidir.`),
 				p(`6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve uygulanabildiği ölçüde AB Genel Veri Koruma Tüzüğü ("GDPR") bakımından **veri sorumlusu**, ${COMPANY.brand} adıyla faaliyet gösteren **${COMPANY.controller}**'dır (${COMPANY.city.tr}). İletişim: [${COMPANY.email}](mailto:${COMPANY.email}).`),
 				p('KVKK m.10 kapsamındaki aydınlatma bilgileri ayrıca [KVKK Aydınlatma Metni](/kvkk)\'nde, Hizmetleri kullanma kuralları [Kullanım Koşulları](/terms)\'nda yer alır. Bu metinler birbirini tamamlar.'),
 				p('Mergen Studio\'da bir şirket ya da ajans adına içerik yüklüyorsan (ör. müşteri görselleri), o içerikteki kişisel verilerin veri sorumlusu sen ya da kuruluşundur; biz bu verileri senin talimatınla, hizmeti sunmak için işleriz (veri işleyen).'),
@@ -68,7 +71,7 @@ const tr = {
 				ul([
 					'**Senin verdiğin bilgiler:** kayıt ve giriş, profil düzenleme, kaydettiğin içerikler, yüklediğin görseller, bize yazdıkların.',
 					'**Giriş sağlayıcıları:** Apple ya da Google ile girdiğinde sağlayıcının paylaştığı ad, e-posta ve hesap kimliği. Apple "E-postamı gizle" seçeneğinde bize yalnızca Apple\'ın yönlendirme adresi gelir.',
-					'**Otomatik yollarla:** uygulama ve sunucularımızın işleyişi sırasında oluşan teknik kayıtlar, analitik olayları (yalnızca RecipeLink ve PomoTails) ve bildirim anahtarları.',
+					`**Otomatik yollarla:** uygulama ve sunucularımızın işleyişi sırasında oluşan teknik kayıtlar, analitik olayları (yalnızca RecipeLink, PomoTails ve veli izin verirse ${K.tr}) ve bildirim anahtarları.`,
 					'**Cihaz izinleri:** kamera ve fotoğraflar yalnızca sen bir görsel eklemek istediğinde, pano yalnızca "Yapıştır"a dokunduğunda, bildirimler yalnızca izin verirsen kullanılır.',
 				]),
 			],
@@ -85,6 +88,7 @@ const tr = {
 						['Bildirim ve hatırlatmaları göndermek', 'Sözleşmenin ifası (m.5/2-c); cihaz bildirim izni', 'Sözleşme (6/1-b)'],
 						['Güvenlik, kötüye kullanımın ve sahteciliğin önlenmesi, hataların giderilmesi', 'Meşru menfaat (m.5/2-f)', 'Meşru menfaat (6/1-f)'],
 						['Ürün analitiği: hangi özelliklerin işe yaradığını anlamak ve uygulamayı geliştirmek (takma adlı olay verileri)', 'Meşru menfaat (m.5/2-f) — itiraz hakkın saklıdır', 'Meşru menfaat (6/1-f)'],
+						[`${cap(K.tr)} için ürün analitiği (rastgele cihaz kimliğiyle, hesaba bağlanmadan)`, 'Velinin açık rızası (m.5/1); ebeveyn bölümünden istediği zaman geri alınabilir', 'Rıza (6/1-a, m.8)'],
 						['Reklam ölçümü: kendi reklamlarımızın (Google Ads) kaç kurulum ve kullanım getirdiğini ölçmek (RecipeLink Android, reklam kimliği)', 'Meşru menfaat (m.5/2-f) — itiraz hakkın saklıdır; reklam kimliğini cihaz ayarlarından silebilirsin', 'Meşru menfaat (6/1-f)'],
 						['Yapay zekâ özelliklerini sunmak (RecipeLink akıllı ekleme ve pişirme adımları, Mergen Studio üretimleri)', 'Sözleşmenin ifası (m.5/2-c); RecipeLink\'te ilk kullanımda ayrıca açık rıza (m.5/1)', 'Sözleşme (6/1-b) / Rıza (6/1-a)'],
 						['Topluluk kurallarını uygulamak, şikâyetleri incelemek (FlickList)', 'Sözleşmenin ifası (m.5/2-c), meşru menfaat (m.5/2-f)', 'Sözleşme / Meşru menfaat'],
@@ -151,6 +155,17 @@ const tr = {
 					'**Analitik:** PostHog (AB sunucuları) ve Google Firebase Analytics.',
 					'**Veri merkezi:** Supabase, İrlanda (AWS eu-west-1).',
 				]),
+				h3(`${cap(K.tr)} (2-8. sınıf; yayımlandığında)`),
+				ul([
+					'**Kimin için:** 2-8. sınıftaki çocuklar (yaklaşık 7-14 yaş). Uygulama ilk açılışta bir yetişkinin onayını ister; onay paneli çarpma işlemiyle açılan ebeveyn kapısının arkasındadır. Veli [Kullanım Koşulları](/terms)\'nı kabul eder, bu politikayı ve [KVKK Aydınlatma Metni](/kvkk)\'ni "okudum ve anladım" olarak onaylar. Onay verilmeden bulut yedeği ve analitik başlamaz; metinler değişirse onay yeniden istenir.',
+					'**Hesap:** onaydan sonra misafir (anonim) hesap oluşturulur. Bir yetişkin dilerse Google ya da (iOS\'ta) Apple hesabını bağlar; bu durumda e-posta ve hesap kimliği işlenir. Hesap bağlama, ayarlar ve "Bize bildir" ebeveyn kapısının arkasındadır.',
+					'**İşlenen veriler:** seçilen sınıf ve dünya, arkadaş karakterin görünümü ve çocuğun isteğe bağlı olarak verdiği adı, tamamlanan dersler ve yıldızlar, öğrenilen kelimeler, oyun puanları, günlük seri; onay kayıtları (metin sürümü ve tarih).',
+					'**İstenmeyenler:** çocuğun adı, doğum tarihi, okulu, fotoğrafı, konumu ya da iletişim bilgisi istenmez. Reklam ve reklam kimliği yoktur (Android\'de reklam kimliği izni engellenmiştir); başka kullanıcılarla mesajlaşma yoktur. Sesli okuma cihazın kendi ses motoruyla yapılır, mikrofon kullanılmaz.',
+					'**Analitik:** yalnızca veli onay ekranında ayrıca izin verirse (kutusu boş gelir). PostHog (AB sunucuları) ile, rastgele bir cihaz kimliğiyle gönderilir; hesaba ya da e-postaya bağlanmaz, IP adresi saklanmaz ve konum tahmini yapılmaz. Gönderilenler: açılan ekranlar, ders ve oyun sonuçları, seçilen sınıf ve dünya, uygulama sürümü, cihaz türü (iOS/Android). İzin **Profil › Ebeveyn bölümü**\'nden geri alınabilir.',
+					'**Bize bildir:** velinin yazdığı mesaj, isteğe bağlı bıraktığı e-posta ve mesajla birlikte sınıf, dünya, tamamlanan ders sayısı, uygulama sürümü ve cihaz türü. Hesap silinince mesaj kişiyle bağı koparılarak saklanabilir.',
+					'**Silme:** **Profil › Ebeveyn bölümü › Hesabı ve verileri sil** ile hesap ve buluttaki tüm ilerleme hemen silinir; misafir hesabın giriş kaydı da silinir. Bağlı Google ya da Apple hesabının kendisine dokunulmaz.',
+					'**Veri merkezi:** Supabase, İrlanda (AWS eu-west-1).',
+				]),
 				h3('Bu internet sitesi'),
 				p('Site Vercel üzerinde barındırılır. Analitik ya da reklam çerezi kullanmaz ve üçüncü taraf kaynak (yazı tipi, görsel, betik) yüklemez; yalnızca dil tercihin tarayıcında saklanır. Barındırma sağlayıcısı güvenlik ve işletim amacıyla kısa süreli erişim kayıtları (IP adresi, tarih, istenen sayfa) tutar.'),
 			],
@@ -164,10 +179,10 @@ const tr = {
 					['Sağlayıcı', 'Ne için', 'Hangi hizmette', 'Konum'],
 					[
 						['Supabase Inc. (AWS altyapısı)', 'Hesap ve giriş, veritabanı, dosya depolama, sunucu fonksiyonları', 'Tümü', 'Singapur, Almanya, İrlanda (yukarıda uygulama bazında)'],
-						['PostHog Inc.', 'Ürün analitiği', 'RecipeLink, PomoTails', 'AB (Almanya)'],
+						['PostHog Inc.', 'Ürün analitiği', `RecipeLink, PomoTails, ${K.tr} (veli izniyle)`, 'AB (Almanya)'],
 						['Google LLC – Firebase, Google Ads', 'Analitik, reklam ölçümü (yalnızca RecipeLink Android), Android bildirim iletimi', 'PomoTails, RecipeLink', 'ABD ve diğer ülkeler'],
 						['Apple Inc.', 'Apple ile giriş, iOS bildirim iletimi', 'iOS uygulamaları', 'ABD'],
-						['Google LLC', 'Google ile giriş', 'RecipeLink, FlickList, PomoTails', 'ABD'],
+						['Google LLC', 'Google ile giriş', `RecipeLink, FlickList, PomoTails, ${K.tr}`, 'ABD'],
 						['Expo (650 Industries Inc.)', 'Bildirim gönderim altyapısı', 'RecipeLink, PomoTails', 'ABD'],
 						['OpenRouter Inc. ve model sağlayıcıları', 'Yapay zekâ işlemleri', 'RecipeLink, Mergen Studio', 'ABD ve sağlayıcının ülkesi'],
 						['Vercel Inc.', 'Web barındırma (bu site ve Mergen Studio), link önizleme sunucusu', 'Site, Mergen Studio, RecipeLink', 'Küresel (ABD merkezli)'],
@@ -196,6 +211,8 @@ const tr = {
 						['Hesap, profil ve uygulama içeriği', 'Hesabın açık olduğu sürece. Hesabını sildiğinde aktif sistemlerden silinir; yedeklerden en geç 30 gün içinde döngüyle silinir.'],
 						['RecipeLink boş misafir hesapları', '30 gün boyunca içerik eklenmezse otomatik silinir.'],
 						['Analitik olayları', 'En fazla 24 ay; sonra silinir ya da anonim hâle getirilir.'],
+						[`${cap(K.tr)}: analitik olayları`, 'En fazla 12 ay.'],
+						[`${cap(K.tr)}: "Bize bildir" mesajları`, 'Mesaj sonuçlandıktan sonra en fazla 2 yıl; hesap silinince kişiyle bağı koparılır.'],
 						['Sunucu ve erişim kayıtları', 'Altyapı sağlayıcısının kısa süreli kayıt döngüsü; bir güvenlik olayı varsa olay kapanana kadar; mevzuatın öngördüğü süreler saklıdır.'],
 						['Şikâyet ve engelleme kayıtları (FlickList)', 'Hesap süresince; hesap kapatıldıktan sonra kötüye kullanımı önlemek için en fazla 1 yıl.'],
 						['Destek yazışmaları ve KVKK başvuruları', 'Talebin sonuçlandırılmasından itibaren 2 yıl.'],
@@ -238,7 +255,15 @@ const tr = {
 			id: 'cocuklar',
 			title: 'Çocuklar',
 			blocks: [
-				p('Hizmetler 13 yaşından küçük çocuklara yönelik değildir ve bilerek bu yaştaki çocuklardan kişisel veri toplamayız (AB ülkelerinde yerel mevzuattaki yaş sınırı uygulanır). Bir çocuğun bize veri verdiğini düşünüyorsan bize yaz; ilgili hesabı ve verileri sileriz.'),
+				p('RecipeLink, FlickList, PomoTails ve Mergen Studio 13 yaşından küçük çocuklara yönelik değildir ve bu hizmetlerde bilerek bu yaştaki çocuklardan kişisel veri toplamayız (AB ülkelerinde yerel mevzuattaki yaş sınırı uygulanır). Bir çocuğun bu hizmetlerde bize veri verdiğini düşünüyorsan bize yaz; ilgili hesabı ve verileri sileriz.'),
+				p(`**${cap(K.tr)}** ise 2-8. sınıftaki çocuklar için tasarlanmıştır ve yalnızca velinin onayıyla kullanılır. Bu uygulamada çocuğa ait veriler en az düzeyde ve yalnızca öğrenme ilerlemesini saklamak için işlenir; ayrıntılar [6. bölümde](#uygulamalar).`),
+				ul([
+					'Uygulama açılırken velinin onayı alınır; onay paneli, hesap bağlama, ayarlar ve "Bize bildir" ebeveyn kapısının arkasındadır.',
+					'Reklam gösterilmez, reklam kimliği toplanmaz. Satın alma ya da uygulama dışına bağlantı olursa yalnızca ebeveyn kapısının arkasında sunulur.',
+					'Analitik velinin ayrıca vereceği açık rızaya bağlıdır ve hesaba bağlanmayan rastgele bir kimlikle çalışır.',
+					'Apple App Store\'un Çocuklar kategorisi ve Google Play\'in Aileler politikası kurallarına uyarız.',
+					'Veli, çocuğunun verilerini uygulamanın içinden hemen silebilir ya da KVKK m.11 kapsamındaki haklarını kullanmak için bize yazabilir.',
+				]),
 			],
 		},
 		{
@@ -276,7 +301,7 @@ const tr = {
 const en = {
 	kicker: 'Mergen Interactive · Legal',
 	title: 'Privacy Policy',
-	description: 'How Mergen Interactive apps (RecipeLink, FlickList, Mergen Studio, PomoTails) and this website process personal data.',
+	description: `How Mergen Interactive apps (RecipeLink, FlickList, Mergen Studio, PomoTails, ${K.en}) and this website process personal data.`,
 	updated: LEGAL_UPDATED.en,
 	translationNote: 'This English version is provided for convenience. Where Turkish law applies, the Turkish version prevails.',
 	summary: {
@@ -287,6 +312,7 @@ const en = {
 			'You can delete your account and data at any time in the app or via the [Account & data deletion](/delete-account) page.',
 			'We **do not collect** special categories of data (health, religion, political opinions etc.), precise location (GPS) or contacts.',
 			'What we send to AI features is listed below; RecipeLink asks for your permission before first use.',
+			`${cap(K.en)} is designed for children: it opens with a parent\'s consent, asks the child for no name or contact details, shows no ads, and uses analytics only if the parent allows it ([details](#cocuklar)).`,
 			`For any question or request: [${COMPANY.email}](mailto:${COMPANY.email})`,
 		],
 	},
@@ -295,7 +321,7 @@ const en = {
 			id: 'kapsam',
 			title: 'Scope and data controller',
 			blocks: [
-				p(`This policy applies to the mobile apps offered under the **${COMPANY.brand}** brand (**RecipeLink**, **FlickList** and **PomoTails**, which is in development), the web app **Mergen Studio** and this website (together, the "Services").`),
+				p(`This policy applies to the mobile apps offered under the **${COMPANY.brand}** brand (**RecipeLink**, **FlickList**, **PomoTails** and **${K.en}**, the last two still in development), the web app **Mergen Studio** and this website (together, the "Services").`),
 				p(`Under Turkish Law No. 6698 on the Protection of Personal Data ("KVKK") and, where applicable, the EU General Data Protection Regulation ("GDPR"), the **data controller** is **${COMPANY.controller}**, trading as ${COMPANY.brand} (${COMPANY.city.en}). Contact: [${COMPANY.email}](mailto:${COMPANY.email}).`),
 				p('The information notice required by Article 10 KVKK is in the [KVKK Information Notice](/kvkk), and the rules for using the Services are in the [Terms of Use](/terms). These documents complement each other.'),
 				p('If you upload content on behalf of a company or agency in Mergen Studio (e.g. client images), you or your organisation are the controller of the personal data in that content; we process it on your instructions to provide the service (as a processor).'),
@@ -334,7 +360,7 @@ const en = {
 				ul([
 					'**Information you give us:** sign-up and sign-in, profile edits, content you save, images you upload, messages you send.',
 					'**Sign-in providers:** when you use Apple or Google, the name, email and account ID they share. With Apple\'s "Hide My Email" we only receive Apple\'s relay address.',
-					'**Automatically:** technical logs created while the apps and our servers run, analytics events (RecipeLink and PomoTails only) and push tokens.',
+					`**Automatically:** technical logs created while the apps and our servers run, analytics events (only RecipeLink, PomoTails and, if a parent allows it, ${K.en}) and push tokens.`,
 					'**Device permissions:** the camera and photos are used only when you choose to add an image, the clipboard only when you tap "Paste", notifications only if you allow them.',
 				]),
 			],
@@ -351,6 +377,7 @@ const en = {
 						['Sending notifications and reminders', 'Performance of a contract (Art. 5/2-c); device notification permission', 'Contract (6(1)(b))'],
 						['Security, preventing abuse and fraud, fixing errors', 'Legitimate interest (Art. 5/2-f)', 'Legitimate interest (6(1)(f))'],
 						['Product analytics: understanding which features work and improving the apps (pseudonymous event data)', 'Legitimate interest (Art. 5/2-f) — you may object', 'Legitimate interest (6(1)(f))'],
+						[`Product analytics in ${K.en} (random device ID, not linked to an account)`, 'Parent\'s explicit consent (Art. 5/1); can be withdrawn at any time in the parent area', 'Consent (6(1)(a), Art. 8)'],
 						['Ad measurement: measuring how many installs and how much use our own ads (Google Ads) bring (RecipeLink Android, advertising ID)', 'Legitimate interest (Art. 5/2-f) — you may object; you can delete the advertising ID in your device settings', 'Legitimate interest (6(1)(f))'],
 						['Providing AI features (RecipeLink Smart Add and cooking steps, Mergen Studio generation)', 'Performance of a contract (Art. 5/2-c); plus explicit consent before first use in RecipeLink (Art. 5/1)', 'Contract (6(1)(b)) / Consent (6(1)(a))'],
 						['Enforcing community rules and reviewing reports (FlickList)', 'Contract (Art. 5/2-c), legitimate interest (Art. 5/2-f)', 'Contract / Legitimate interest'],
@@ -417,6 +444,17 @@ const en = {
 					'**Analytics:** PostHog (EU servers) and Google Firebase Analytics.',
 					'**Data centre:** Supabase, Ireland (AWS eu-west-1).',
 				]),
+				h3(`${cap(K.en)} (grades 2-8; once released)`),
+				ul([
+					'**Who it is for:** children in grades 2-8 (about 7-14 years old). On first launch the app asks for an adult\'s consent; the consent panel sits behind a parental gate opened with a multiplication question. The parent accepts the [Terms of Use](/terms) and confirms having read and understood this policy and the [KVKK Information Notice](/kvkk). Cloud backup and analytics do not start before consent; if the texts change, consent is asked again.',
+					'**Account:** after consent a guest (anonymous) account is created. An adult may link a Google or (on iOS) Apple account; in that case the email address and account ID are processed. Linking an account, settings and "Tell us" are behind the parental gate.',
+					'**Data processed:** the chosen grade and world, the look of the companion character and the name the child optionally gives it, completed lessons and stars, learned words, game scores, daily streak; consent records (text version and date).',
+					'**Not requested:** the child\'s name, date of birth, school, photo, location or contact details. There are no ads and no advertising ID (the advertising ID permission is blocked on Android); there is no messaging with other users. Read-aloud uses the device\'s own speech engine; the microphone is not used.',
+					'**Analytics:** only if the parent separately allows it on the consent screen (the box starts unticked). Sent to PostHog (EU servers) with a random device ID; not linked to an account or email, IP addresses are not stored and no location is inferred. What is sent: screens opened, lesson and game results, chosen grade and world, app version, device type (iOS/Android). Permission can be withdrawn in **Profile › Parent area**.',
+					'**Tell us:** the message the parent writes, an optional email address, and with it the grade, world, number of completed lessons, app version and device type. If the account is deleted the message may be kept with the link to the person removed.',
+					'**Deletion:** **Profile › Parent area › Delete account and data** deletes the account and all progress in the cloud immediately, including the guest sign-in record. A linked Google or Apple account itself is not touched.',
+					'**Data centre:** Supabase, Ireland (AWS eu-west-1).',
+				]),
 				h3('This website'),
 				p('The site is hosted on Vercel. It uses no analytics or advertising cookies and loads no third-party resources (fonts, images, scripts); only your language choice is stored in your browser. The hosting provider keeps short-lived access logs (IP address, time, requested page) for security and operations.'),
 			],
@@ -430,10 +468,10 @@ const en = {
 					['Provider', 'Purpose', 'Service', 'Location'],
 					[
 						['Supabase Inc. (AWS infrastructure)', 'Accounts and sign-in, database, file storage, server functions', 'All', 'Singapore, Germany, Ireland (per app above)'],
-						['PostHog Inc.', 'Product analytics', 'RecipeLink, PomoTails', 'EU (Germany)'],
+						['PostHog Inc.', 'Product analytics', `RecipeLink, PomoTails, ${K.en} (with parental consent)`, 'EU (Germany)'],
 						['Google LLC – Firebase, Google Ads', 'Analytics, ad measurement (RecipeLink Android only), Android push delivery', 'PomoTails, RecipeLink', 'USA and other countries'],
 						['Apple Inc.', 'Sign in with Apple, iOS push delivery', 'iOS apps', 'USA'],
-						['Google LLC', 'Sign in with Google', 'RecipeLink, FlickList, PomoTails', 'USA'],
+						['Google LLC', 'Sign in with Google', `RecipeLink, FlickList, PomoTails, ${K.en}`, 'USA'],
 						['Expo (650 Industries Inc.)', 'Push delivery infrastructure', 'RecipeLink, PomoTails', 'USA'],
 						['OpenRouter Inc. and model providers', 'AI processing', 'RecipeLink, Mergen Studio', 'USA and the provider\'s country'],
 						['Vercel Inc.', 'Web hosting (this site and Mergen Studio), link preview server', 'Website, Mergen Studio, RecipeLink', 'Global (US-based)'],
@@ -462,6 +500,8 @@ const en = {
 						['Account, profile and app content', 'As long as your account is open. When you delete your account it is removed from live systems and from backups within 30 days at the latest.'],
 						['RecipeLink empty guest accounts', 'Deleted automatically after 30 days without content.'],
 						['Analytics events', 'Up to 24 months, then deleted or anonymised.'],
+						[`${cap(K.en)}: analytics events`, 'Up to 12 months.'],
+						[`${cap(K.en)}: "Tell us" messages`, 'Up to 2 years after the message is resolved; the link to the person is removed when the account is deleted.'],
 						['Server and access logs', 'The infrastructure provider\'s short log rotation; until a security incident is closed if there is one; statutory periods remain reserved.'],
 						['Report and block records (FlickList)', 'For the life of the account; up to 1 year after closure to prevent abuse.'],
 						['Support messages and data protection requests', '2 years after the request is resolved.'],
@@ -504,7 +544,15 @@ const en = {
 			id: 'cocuklar',
 			title: 'Children',
 			blocks: [
-				p('The Services are not directed at children under 13 and we do not knowingly collect personal data from them (in EU countries the age set by local law applies). If you believe a child has given us data, contact us and we will delete the account and data.'),
+				p('RecipeLink, FlickList, PomoTails and Mergen Studio are not directed at children under 13 and we do not knowingly collect personal data from them in these services (in EU countries the age set by local law applies). If you believe a child has given us data in these services, contact us and we will delete the account and data.'),
+				p(`**${cap(K.en)}**, by contrast, is designed for children in grades 2-8 and is used only with a parent\'s consent. It processes as little of the child\'s data as possible and only to keep learning progress; details are in [section 6](#uygulamalar).`),
+				ul([
+					'The parent\'s consent is requested when the app opens; the consent panel, account linking, settings and "Tell us" are behind a parental gate.',
+					'No ads are shown and no advertising ID is collected. Any purchase or link out of the app is offered only behind the parental gate.',
+					'Analytics depends on the parent\'s separate explicit consent and uses a random ID that is not linked to an account.',
+					'We follow the rules of the Apple App Store Kids category and the Google Play Families policy.',
+					'A parent can delete the child\'s data in the app at once or write to us to exercise their rights under Article 11 KVKK.',
+				]),
 			],
 		},
 		{
