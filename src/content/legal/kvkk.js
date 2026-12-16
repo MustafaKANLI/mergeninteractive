@@ -2,13 +2,14 @@
 // Türkçe metin esastır; İngilizce bilgilendirme amaçlı çeviridir.
 // Not: Kurul'un 18.02.2026 tarihli ve 2026/347 sayılı ilke kararı gereği bu metin için
 // "kabul ediyorum" değil "okudum ve anladım" beyanı alınmalı; açık rıza gerekiyorsa ayrı metinle alınır.
-import { COMPANY, LEGAL_UPDATED } from '../site';
+import { COMPANY, KIDS_APP, LEGAL_UPDATED } from '../site';
 
 const p = (text) => ({ type: 'p', text });
 const ul = (items) => ({ type: 'ul', items });
 const ol = (items) => ({ type: 'ol', items });
 const note = (text) => ({ type: 'note', text });
 const table = (head, rows) => ({ type: 'table', head, rows });
+const K = KIDS_APP;
 
 const tr = {
 	kicker: '6698 sayılı Kanun m.10',
@@ -21,7 +22,8 @@ const tr = {
 			title: 'Veri sorumlusu',
 			blocks: [
 				p(`6698 sayılı Kişisel Verilerin Korunması Kanunu ("Kanun") uyarınca veri sorumlusu, **${COMPANY.brand}** adıyla faaliyet gösteren **${COMPANY.controller}**'dır (${COMPANY.city.tr}; e-posta: [${COMPANY.email}](mailto:${COMPANY.email})).`),
-				p('Bu metin; RecipeLink, FlickList ve PomoTails mobil uygulamaları, Mergen Studio web uygulaması ve mergeninteractive.com internet sitesi (birlikte "Hizmetler") kullanıcılarını, kişisel verilerinin hangi amaçla, hangi hukuki sebebe dayanarak ve kimlere aktarılarak işlendiği konusunda bilgilendirmek amacıyla hazırlanmıştır. Uygulamalara özel ayrıntılar [Gizlilik Politikası](/privacy)\'nda yer alır.'),
+				p(`Bu metin; RecipeLink, FlickList, PomoTails ve ${K.tr} (2-8. sınıf) mobil uygulamaları, Mergen Studio web uygulaması ve mergeninteractive.com internet sitesi (birlikte "Hizmetler") kullanıcılarını, kişisel verilerinin hangi amaçla, hangi hukuki sebebe dayanarak ve kimlere aktarılarak işlendiği konusunda bilgilendirmek amacıyla hazırlanmıştır. Uygulamalara özel ayrıntılar [Gizlilik Politikası](/privacy)\'nda yer alır.`),
+				p(`${K.tr.charAt(0).toLocaleUpperCase('tr-TR') + K.tr.slice(1)} çocuklar için tasarlanmıştır; bu uygulamada aydınlatma, çocuğun velisine ya da vasisine yapılır ve uygulama veli onaylamadan bulut yedeği ve analitiği başlatmaz. Çocuğa ait veriler için haklar veli ya da vasi tarafından kullanılır.`),
 				note('Bu metin bilgilendirme amaçlıdır; kabul etmen ya da onay vermen gerekmez. Açık rızanın gerektiği işlemler için rızan ayrı bir metinle ve ayrıca istenir.'),
 			],
 		},
@@ -34,7 +36,7 @@ const tr = {
 					[
 						['Kimlik', 'Ad, soyad, kullanıcı adı, giriş sağlayıcısının (Apple, Google) hesap kimliği, misafir kullanımda rastgele kullanıcı kimliği'],
 						['İletişim', 'E-posta adresi; Mergen Studio\'da davet edilen ekip üyelerinin e-posta adresleri'],
-						['Müşteri işlem', 'Kaydedilen tarifler, notlar ve yapay zekâyla hazırlanan pişirme adımları, alışveriş ve dolap listeleri, yemek planları, izleme geçmişi ve listeler, görevler ve odak oturumları, briefler ve tasarımlar, oyun verileri (seri, seviye, rozet)'],
+						['Müşteri işlem', 'Ders ilerlemesi ve öğrenilen kelimeler, kaydedilen tarifler, notlar ve yapay zekâyla hazırlanan pişirme adımları, alışveriş ve dolap listeleri, yemek planları, izleme geçmişi ve listeler, görevler ve odak oturumları, briefler ve tasarımlar, oyun verileri (seri, seviye, rozet)'],
 						['Görsel kayıt', 'Profil fotoğrafı, tabak fotoğrafları, yorumlara ve projelere yüklenen görseller, logo'],
 						['Pazarlama', 'Android reklam kimliği (yalnızca RecipeLink Android uygulaması; kendi reklamlarımızın ölçümü için)'],
 						['İşlem güvenliği', 'IP adresi, oturum ve erişim kayıtları, cihaz ve uygulama sürümü bilgisi, bildirim (push) anahtarı, şikâyet ve engelleme kayıtları'],
@@ -76,7 +78,7 @@ const tr = {
 					'**m.5/2-a — Kanunlarda açıkça öngörülmesi:** yetkili mercilerin hukuka uygun taleplerinin karşılanması.',
 					'**m.5/2-e — Bir hakkın tesisi, kullanılması veya korunması:** uyuşmazlıklarda delil olarak kullanılması.',
 					'**m.5/2-f — Meşru menfaat:** bilgi güvenliği, kötüye kullanımın önlenmesi, hataların giderilmesi, takma adlı ürün analitiği ve kendi reklamlarımızın ölçümü (temel hak ve özgürlüklerine zarar vermemek kaydıyla).',
-					'**m.5/1 — Açık rıza:** yalnızca yukarıdaki sebeplerden birine dayanılamayan hâllerde (ör. RecipeLink akıllı ekleme ve pişirme modu özelliklerinde tarif metninin ve notlarının yapay zekâ sağlayıcısına gönderilmesi; gerektiğinde arızi yurt dışı aktarım). Açık rıza ayrıca ve ayrı bir metinle istenir; RecipeLink\'te **Ayarlar › Gizlilik**\'ten istediğin zaman geri alınabilir.',
+					`**m.5/1 — Açık rıza:** yalnızca yukarıdaki sebeplerden birine dayanılamayan hâllerde (ör. RecipeLink akıllı ekleme ve pişirme modu özelliklerinde tarif metninin ve notlarının yapay zekâ sağlayıcısına gönderilmesi; ${K.tr} içinde ürün analitiği, ki bu velinin açık rızasıyla yapılır; gerektiğinde arızi yurt dışı aktarım). Açık rıza ayrıca ve ayrı bir metinle istenir; RecipeLink\'te **Ayarlar › Gizlilik**\'ten, ${K.tr} içinde **Profil › Ebeveyn bölümü**\'nden istediğin zaman geri alınabilir.`,
 				]),
 			],
 		},
@@ -89,7 +91,7 @@ const tr = {
 					['Alıcı grubu', 'Amaç'],
 					[
 						['Altyapı ve barındırma sağlayıcıları (Supabase/AWS, Vercel)', 'Hizmetlerin barındırılması, veritabanı ve dosya depolama'],
-						['Analitik ve reklam ölçümü sağlayıcıları (PostHog, Google Firebase, Google Ads)', 'Takma adlı ürün analitiği (RecipeLink, PomoTails); reklam ölçümü (RecipeLink Android)'],
+						['Analitik ve reklam ölçümü sağlayıcıları (PostHog, Google Firebase, Google Ads)', `Takma adlı ürün analitiği (RecipeLink, PomoTails; veli izniyle ${K.tr}); reklam ölçümü (RecipeLink Android)`],
 						['Giriş ve bildirim sağlayıcıları (Apple, Google, Expo)', 'Kimlik doğrulama ve bildirim iletimi'],
 						['Yapay zekâ sağlayıcıları (OpenRouter ve yönlendirdiği model sağlayıcıları)', 'Yapay zekâ destekli özelliklerin sunulması'],
 						['IP konum servisi (ipwho.is)', 'IP adresinden ülke tahmini (RecipeLink)'],
@@ -177,7 +179,8 @@ const en = {
 			title: 'Data controller',
 			blocks: [
 				p(`Under Law No. 6698 on the Protection of Personal Data (the "Law"), the data controller is **${COMPANY.controller}**, trading as **${COMPANY.brand}** (${COMPANY.city.en}; email: [${COMPANY.email}](mailto:${COMPANY.email})).`),
-				p('This notice informs users of the RecipeLink, FlickList and PomoTails mobile apps, the Mergen Studio web app and the mergeninteractive.com website (together, the "Services") about the purposes, legal bases and recipients of the processing of their personal data. App-specific details are in the [Privacy Policy](/privacy).'),
+				p(`This notice informs users of the RecipeLink, FlickList and PomoTails mobile apps and ${K.en} (grades 2-8), the Mergen Studio web app and the mergeninteractive.com website (together, the "Services") about the purposes, legal bases and recipients of the processing of their personal data. App-specific details are in the [Privacy Policy](/privacy).`),
+				p(`${K.en.charAt(0).toUpperCase() + K.en.slice(1)} is designed for children; for this app the information is given to the child\'s parent or guardian, and the app does not start cloud backup or analytics before the parent consents. Rights regarding the child\'s data are exercised by the parent or guardian.`),
 				note('This notice is for information only; you do not need to accept it. Where explicit consent is required, it is requested separately with a separate text.'),
 			],
 		},
@@ -190,7 +193,7 @@ const en = {
 					[
 						['Identity', 'Name, surname, username, sign-in provider (Apple, Google) account ID, random user ID for guest use'],
 						['Contact', 'Email address; email addresses of team members invited in Mergen Studio'],
-						['Customer transactions', 'Saved recipes, notes and AI-prepared cooking steps, shopping and pantry lists, meal plans, watch history and lists, tasks and focus sessions, briefs and designs, game data (streaks, levels, badges)'],
+						['Customer transactions', 'Lesson progress and learned words, saved recipes, notes and AI-prepared cooking steps, shopping and pantry lists, meal plans, watch history and lists, tasks and focus sessions, briefs and designs, game data (streaks, levels, badges)'],
 						['Visual records', 'Profile photo, plate photos, images uploaded to comments and projects, logos'],
 						['Marketing', 'Android advertising ID (RecipeLink Android app only; to measure our own ads)'],
 						['Transaction security', 'IP address, session and access logs, device and app version, push token, report and block records'],
@@ -232,7 +235,7 @@ const en = {
 					'**Art. 5/2-a — Expressly provided by law:** responding to lawful requests from competent authorities.',
 					'**Art. 5/2-e — Establishment, exercise or protection of a right:** use as evidence in disputes.',
 					'**Art. 5/2-f — Legitimate interest:** information security, preventing abuse, fixing errors, pseudonymous product analytics and measuring our own ads (provided your fundamental rights and freedoms are not harmed).',
-					'**Art. 5/1 — Explicit consent:** only where none of the above applies (e.g. sending recipe text and notes to an AI provider in RecipeLink Smart Add and cooking mode; incidental international transfers where needed). Consent is requested separately with a separate text and, in RecipeLink, can be withdrawn at any time in **Settings › Privacy**.',
+					`**Art. 5/1 — Explicit consent:** only where none of the above applies (e.g. sending recipe text and notes to an AI provider in RecipeLink Smart Add and cooking mode; product analytics in ${K.en}, which is based on the parent\'s explicit consent; incidental international transfers where needed). Consent is requested separately with a separate text and can be withdrawn at any time in RecipeLink under **Settings › Privacy** and in ${K.en} under **Profile › Parent area**.`,
 				]),
 			],
 		},
@@ -245,7 +248,7 @@ const en = {
 					['Recipient group', 'Purpose'],
 					[
 						['Infrastructure and hosting providers (Supabase/AWS, Vercel)', 'Hosting the Services, database and file storage'],
-						['Analytics and ad measurement providers (PostHog, Google Firebase, Google Ads)', 'Pseudonymous product analytics (RecipeLink, PomoTails); ad measurement (RecipeLink Android)'],
+						['Analytics and ad measurement providers (PostHog, Google Firebase, Google Ads)', `Pseudonymous product analytics (RecipeLink, PomoTails; ${K.en} with parental consent); ad measurement (RecipeLink Android)`],
 						['Sign-in and notification providers (Apple, Google, Expo)', 'Authentication and notification delivery'],
 						['AI providers (OpenRouter and the model providers it routes to)', 'Providing AI-assisted features'],
 						['IP geolocation service (ipwho.is)', 'Estimating country from IP address (RecipeLink)'],

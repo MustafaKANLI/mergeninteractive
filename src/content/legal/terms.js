@@ -1,8 +1,10 @@
 // Kullanım Koşulları / Son Kullanıcı Lisans Sözleşmesi (EULA). Tüm uygulamalar + Mergen Studio + site.
-// iOS: özel EULA kullanıldığı için Apple'ın asgari hükümleri 15. bölümde. FlickList (kullanıcı içeriği):
+// iOS: özel EULA kullanıldığı için Apple'ın asgari hükümleri 16. bölümde. FlickList (kullanıcı içeriği):
 // App Store 1.2 gereği sıfır tolerans, şikâyet/engelleme ve 24 saat içinde inceleme 5. bölümde.
-import { COMPANY, LEGAL_UPDATED } from '../site';
+import { COMPANY, KIDS_APP, LEGAL_UPDATED } from '../site';
 
+const K = KIDS_APP;
+const cap = (t) => t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1);
 const p = (text) => ({ type: 'p', text });
 const ul = (items) => ({ type: 'ul', items });
 const note = (text) => ({ type: 'note', text });
@@ -27,7 +29,7 @@ const tr = {
 			id: 'taraflar',
 			title: 'Taraflar ve kapsam',
 			blocks: [
-				p(`Bu Kullanım Koşulları ("Koşullar"), **${COMPANY.brand}** adıyla faaliyet gösteren **${COMPANY.controller}** ("biz") ile RecipeLink, FlickList, PomoTails mobil uygulamalarını, Mergen Studio web uygulamasını ve bu siteyi (birlikte "Hizmetler") kullanan kişi ("sen") arasındaki ilişkiyi düzenler.`),
+				p(`Bu Kullanım Koşulları ("Koşullar"), **${COMPANY.brand}** adıyla faaliyet gösteren **${COMPANY.controller}** ("biz") ile RecipeLink, FlickList, PomoTails ve ${K.tr} mobil uygulamalarını, Mergen Studio web uygulamasını ve bu siteyi (birlikte "Hizmetler") kullanan kişi ("sen") arasındaki ilişkiyi düzenler.`),
 				p('Hizmetleri indirerek, hesap oluşturarak ya da kullanarak bu Koşulları kabul etmiş olursun. Kişisel verilerin işlenmesi bu Koşulların değil [Gizlilik Politikası](/privacy) ve [KVKK Aydınlatma Metni](/kvkk)\'nin konusudur; o metinler bilgilendirme amaçlıdır ve onay gerektirmez.'),
 				p('Kabul etmiyorsan Hizmetleri kullanmamalısın. Bir kuruluş adına kullanıyorsan (ör. Mergen Studio), o kuruluşu bu Koşullarla bağlamaya yetkili olduğunu beyan edersin.'),
 			],
@@ -39,7 +41,7 @@ const tr = {
 				ul([
 					'Bazı uygulamalar misafir olarak kullanılabilir; misafir verileri yalnızca o cihazdaki hesapla ilişkilidir ve uygulamayı silersen kaybolabilir. Verilerinin korunması için hesabını Apple ya da Google hesabına bağlamanı öneririz.',
 					'Hesap bilgilerinin doğru olmasından ve hesabının güvenliğinden sen sorumlusun. Yetkisiz bir kullanım fark edersen bize hemen bildir.',
-					'Hizmetleri kullanmak için en az 13 yaşında olmalısın (AB\'de yerel mevzuattaki yaş). 18 yaşından küçüksen veli ya da vasinin onayıyla kullanmalısın.',
+					`Hizmetleri kullanmak için en az 13 yaşında olmalısın (AB\'de yerel mevzuattaki yaş). 18 yaşından küçüksen veli ya da vasinin onayıyla kullanmalısın. ${cap(K.tr)} bu kuralın istisnasıdır; aşağıdaki [özel hükümlere](#cocuk-uygulamasi) bak.`,
 					'Hesabını istediğin zaman silebilirsin: [Hesap ve veri silme](/delete-account).',
 				]),
 			],
@@ -112,6 +114,19 @@ const tr = {
 					'Ürettiğin çıktılar üzerinde bizim bir hak iddiamız yoktur. Yapay zekâ çıktılarının fikri mülkiyet durumu ülkeden ülkeye değişebilir ve benzer çıktılar başka kullanıcılar için de üretilebilir.',
 					'Paylaşım linkleri, linke sahip herkesin tasarımı görmesine izin verir; linki kimlerle paylaştığından sen sorumlusun.',
 					'Ücretli paketler, krediler ya da abonelikler sunulduğunda fiyat, kapsam ve iade koşulları satın alma öncesinde ayrıca gösterilir.',
+				]),
+			],
+		},
+		{
+			id: 'cocuk-uygulamasi',
+			title: `${cap(K.tr)} için özel hükümler`,
+			blocks: [
+				ul([
+					'Uygulama 2-8. sınıftaki çocuklar içindir. Koşulları çocuk adına velisi ya da vasisi kabul eder; kabul, uygulama ilk açıldığında ebeveyn kapısının arkasındaki onay ekranında verilir. Veli, çocuğun uygulamayı bu Koşullara uygun kullanmasından sorumludur.',
+					'Hesap bağlama, ayarlar, analitik izni, "Bize bildir" ve hesap silme ebeveyn bölümündedir ve yalnızca bir yetişkin tarafından kullanılmalıdır. "Bize bildir" mesajlarına çocuğun adı, okulu gibi kişisel bilgiler yazılmamalıdır.',
+					'Dersler Millî Eğitim Bakanlığı İngilizce dersi öğretim programı ve ders kitapları temel alınarak hazırlanmıştır; uygulama resmî bir MEB ürünü değildir ve okul derslerinin yerini tutmaz. Kitap metinleri birebir kopyalanmamış, içerik uygulama için yeniden yazılmıştır. İçerikte hata görürsen "Bize bildir" ile iletebilirsin.',
+					'Uygulamada reklam yoktur. Ücretli bir özellik sunulursa yalnızca ebeveyn kapısının arkasında, fiyatı ve koşulları önceden gösterilerek sunulur ve aşağıdaki "Ücretli özellikler" hükümlerine tabidir.',
+					'İlerleme önce cihazda saklanır; internet varken misafir hesapla buluta da yedeklenir. Uygulama silinirse misafir ilerlemesi kaybolabilir; kalıcı saklama için bir yetişkinin Google ya da (iOS\'ta) Apple hesabını bağlaması önerilir.',
 				]),
 			],
 		},
@@ -203,7 +218,7 @@ const en = {
 			id: 'taraflar',
 			title: 'Parties and scope',
 			blocks: [
-				p(`These Terms of Use (the "Terms") govern the relationship between **${COMPANY.controller}**, trading as **${COMPANY.brand}** ("we"), and the person using the RecipeLink, FlickList and PomoTails mobile apps, the Mergen Studio web app and this website (together, the "Services") ("you").`),
+				p(`These Terms of Use (the "Terms") govern the relationship between **${COMPANY.controller}**, trading as **${COMPANY.brand}** ("we"), and the person using the RecipeLink, FlickList and PomoTails mobile apps and ${K.en}, the Mergen Studio web app and this website (together, the "Services") ("you").`),
 				p('By downloading, creating an account or using the Services, you accept these Terms. The processing of personal data is covered by the [Privacy Policy](/privacy) and the [KVKK Information Notice](/kvkk), not by these Terms; those documents are informational and do not require your consent.'),
 				p('If you do not accept them, do not use the Services. If you use them on behalf of an organisation (e.g. Mergen Studio), you confirm that you are authorised to bind it to these Terms.'),
 			],
@@ -215,7 +230,7 @@ const en = {
 				ul([
 					'Some apps can be used as a guest; guest data is tied to the account on that device and may be lost if you uninstall the app. We recommend linking an Apple or Google account to keep your data.',
 					'You are responsible for keeping your account details accurate and your account secure. Tell us immediately about any unauthorised use.',
-					'You must be at least 13 years old to use the Services (or the age set by local law in the EU). If you are under 18, use them with the consent of a parent or guardian.',
+					`You must be at least 13 years old to use the Services (or the age set by local law in the EU). If you are under 18, use them with the consent of a parent or guardian. ${cap(K.en)} is an exception to this rule; see the [special terms](#cocuk-uygulamasi) below.`,
 					'You can delete your account at any time: [Account & data deletion](/delete-account).',
 				]),
 			],
@@ -288,6 +303,19 @@ const en = {
 					'We claim no rights over the outputs you create. The intellectual property status of AI output varies by country, and similar outputs may be generated for other users.',
 					'Share links let anyone with the link view the design; you are responsible for who you share them with.',
 					'When paid plans, credits or subscriptions are offered, their price, scope and refund terms are shown separately before purchase.',
+				]),
+			],
+		},
+		{
+			id: 'cocuk-uygulamasi',
+			title: `Special terms for ${K.en}`,
+			blocks: [
+				ul([
+					'The app is for children in grades 2-8. A parent or guardian accepts these Terms on the child\'s behalf on the consent screen behind the parental gate when the app is first opened. The parent is responsible for the child using the app in line with these Terms.',
+					'Account linking, settings, analytics permission, "Tell us" and account deletion are in the parent area and should be used only by an adult. Do not write the child\'s name, school or other personal details in "Tell us" messages.',
+					'Lessons are based on the English curriculum and textbooks of the Turkish Ministry of National Education; the app is not an official Ministry product and does not replace school lessons. Textbook passages are not copied; the content is rewritten for the app. If you spot a mistake, tell us via "Tell us".',
+					'There are no ads in the app. If a paid feature is offered, it is offered only behind the parental gate with its price and terms shown in advance, and is subject to the "Paid features" terms below.',
+					'Progress is stored on the device first and, when online, backed up to the cloud with a guest account. Guest progress may be lost if the app is deleted; for lasting storage we recommend that an adult links a Google or (on iOS) Apple account.',
 				]),
 			],
 		},
