@@ -17,9 +17,9 @@ export const COMPANY = {
 // Hukuki metinlerin yürürlük/son güncelleme tarihi.
 export const LEGAL_UPDATED = { tr: '17 Aralık 2026', en: 'December 17, 2026' };
 
-// İngilingo: 2-8. sınıf çocuklar için İngilizce uygulaması (geliştirme aşamasında). Hukuki metinler uygulamayı
+// Yattil: 2-8. sınıf çocuklar için İngilizce uygulaması (geliştirme aşamasında). Hukuki metinler uygulamayı
 // buradan anar; ad değişirse yalnızca burayı güncelle.
-export const KIDS_APP = { tr: 'İngilingo', en: 'İngilingo' };
+export const KIDS_APP = { tr: 'Yattil', en: 'Yattil' };
 
 // schema.type/category: schema.org SoftwareApplication alanları. free: mağazada ücretsiz (JSON-LD'de fiyat 0 yazılır).
 export const APPS = [
