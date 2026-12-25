@@ -59,7 +59,7 @@ const tr = {
 			title: 'Neler silinir, neler kalır',
 			blocks: [
 				ul([
-					'**Silinir:** hesabın ve profilin; ders ilerlemesi ve öğrenilen kelimeler; kaydettiğin tarifler, notlar, listeler, planlar, izleme geçmişin, görevlerin, yorumların, yüklediğin fotoğraflar ve tasarımlar; oyun verilerin (seri, seviye, rozetler); bildirim anahtarların; analitik kimliğinle ilişkili kayıtlar.',
+					'**Silinir:** hesabın ve profilin; ders ilerlemesi, öğrenilen kelimeler ve sınav sonuçları; abonelik ve kupon kayıtları; kaydettiğin tarifler, notlar, listeler, planlar, izleme geçmişin, görevlerin, yorumların, yüklediğin fotoğraflar ve tasarımlar; oyun verilerin (seri, seviye, rozetler); bildirim anahtarların; duyuru görülme kayıtların; analitik kimliğinle ilişkili kayıtlar.',
 					'**Yedekler:** silinen veriler sistem yedeklerinden en geç 30 gün içinde döngüyle temizlenir.',
 					'**Kalabilecekler:** kanuni saklama yükümlülüğü olan kayıtlar (ör. KVKK başvuru yazışmaları) yalnızca ilgili süre boyunca ve erişimi kısıtlanarak saklanır; FlickList\'te kötüye kullanımı önlemek için şikâyet ve engelleme kayıtları en fazla 1 yıl tutulabilir. Kimliğinle ilişkilendirilemeyen anonim istatistikler kalabilir.',
 					'**Mağaza abonelikleri:** ücretli bir abonelik varsa hesabını silmek aboneliği iptal etmez; aboneliği App Store ya da Google Play hesap ayarlarından ayrıca iptal etmelisin.',
@@ -115,7 +115,7 @@ const en = {
 			title: 'What is deleted and what remains',
 			blocks: [
 				ul([
-					'**Deleted:** your account and profile; lesson progress and learned words; saved recipes, notes, lists, plans, watch history, tasks, comments, uploaded photos and designs; game data (streaks, levels, badges); push tokens; records linked to your analytics ID.',
+					'**Deleted:** your account and profile; lesson progress, learned words and exam results; subscription and coupon records; saved recipes, notes, lists, plans, watch history, tasks, comments, uploaded photos and designs; game data (streaks, levels, badges); push tokens; records of announcements seen; records linked to your analytics ID.',
 					'**Backups:** deleted data is purged from system backups within 30 days at the latest.',
 					'**May remain:** records with a legal retention obligation (e.g. correspondence about data protection requests), kept only for that period with restricted access; in FlickList, report and block records may be kept for up to 1 year to prevent abuse. Anonymous statistics that cannot be linked to you may remain.',
 					'**Store subscriptions:** deleting your account does not cancel a paid subscription; cancel it separately in your App Store or Google Play account settings.',
