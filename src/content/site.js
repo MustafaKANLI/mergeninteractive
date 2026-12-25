@@ -15,7 +15,7 @@ export const COMPANY = {
 };
 
 // Hukuki metinlerin yürürlük/son güncelleme tarihi.
-export const LEGAL_UPDATED = { tr: '24 Aralık 2026', en: 'December 24, 2026' };
+export const LEGAL_UPDATED = { tr: '25 Aralık 2026', en: 'December 25, 2026' };
 
 // Yattil: 2-8. sınıf çocuklar için İngilizce uygulaması (geliştirme aşamasında). Hukuki metinler uygulamayı
 // buradan anar; ad değişirse yalnızca burayı güncelle.
