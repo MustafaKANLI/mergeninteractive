@@ -9,8 +9,14 @@ import { COMPANY, KIDS_APP } from '@/content/site';
 function UnsubscribePage() {
 	const { t } = useLang();
 	const [failed, setFailed] = useState(false);
-	useEffect(() => setFailed(new URLSearchParams(window.location.search).has('error')), []);
-	const title = failed ? t({ tr: 'Bağlantı tanınmadı', en: 'Link not recognised' }) : t({ tr: 'Abonelikten çıktın', en: 'You are unsubscribed' });
+	// ?list=report: haftalık çalışma raporu; yoksa kampanya e-postaları.
+	const [report, setReport] = useState(false);
+	useEffect(() => {
+		const q = new URLSearchParams(window.location.search);
+		setFailed(q.has('error'));
+		setReport(q.get('list') === 'report');
+	}, []);
+	const title = failed ? t({ tr: 'Bağlantı tanınmadı', en: 'Link not recognised' }) : report ? t({ tr: 'Haftalık rapor kapatıldı', en: 'Weekly report turned off' }) : t({ tr: 'Abonelikten çıktın', en: 'You are unsubscribed' });
 
 	return (
 		<div className="min-h-screen bg-mergen-dark">
@@ -26,7 +32,12 @@ function UnsubscribePage() {
 								tr: 'Hesap silinmiş ya da bağlantı eksik kopyalanmış olabilir. E-posta almaya devam ediyorsan bize yaz, aboneliğini biz kapatalım:',
 								en: 'The account may have been deleted or the link copied incompletely. If you still receive emails, write to us and we will unsubscribe you:',
 							})
-						: t({
+						: report
+							? t({
+									tr: 'Haftalık çalışma raporu artık gelmeyecek. Fikrini değiştirirsen uygulamada Ebeveyn bölümünden yeniden açabilirsin.',
+									en: 'The weekly study report will no longer be sent. If you change your mind, you can turn it back on in the parent area of the app.',
+								})
+							: t({
 								tr: `${KIDS_APP.tr} sana artık kampanya ve yenilik e-postası göndermeyecek. Doğrulama kodu ve hesap güvenliği e-postaları gelmeye devam eder. Fikrini değiştirirsen uygulamada Profil › Hesap sayfasından yeniden açabilirsin.`,
 								en: `${KIDS_APP.en} will no longer send you marketing emails. Verification codes and account security emails will still arrive. If you change your mind, you can turn them back on in the app under Profile › Account.`,
 							})}
