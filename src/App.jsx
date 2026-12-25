@@ -10,6 +10,7 @@ import PrivacyPage from '@/pages/PrivacyPage';
 import KVKKPage from '@/pages/KVKKPage';
 import TermsPage from '@/pages/TermsPage';
 import DeleteAccountPage from '@/pages/DeleteAccountPage';
+import UnsubscribePage from '@/pages/UnsubscribePage';
 import AppDetailPage from '@/pages/AppDetailPage';
 
 // /privacy ve /kvkk adresleri yayındaki uygulamalarda kullanılıyor: değiştirme.
@@ -27,6 +28,7 @@ export function AppRoutes() {
 					<Route path="kvkk" element={<KVKKPage />} />
 					<Route path="terms" element={<TermsPage />} />
 					<Route path="delete-account" element={<DeleteAccountPage />} />
+					<Route path="unsubscribe" element={<UnsubscribePage />} />
 					<Route path="apps/:id" element={<AppDetailPage />} />
 					{/* Sık yazılan diğer adresler */}
 					<Route path="gizlilik" element={<LocalNavigate to="/privacy" />} />

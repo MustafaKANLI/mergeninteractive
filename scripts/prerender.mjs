@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 
-const { render, APPS, COMPANY, STATIC_ROUTES, localizePath } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, APPS, COMPANY, HIDDEN_ROUTES, STATIC_ROUTES, localizePath } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 // Sayfaya özgü başlık ve meta etiketleri Helmet'ten gelir; şablondaki varsayılanlar çift olmasın.
@@ -22,8 +22,8 @@ await writeFile(join(dist, '404.html'), template.replace('</head>', '\t<meta nam
 // '/' → index.html, '/about' → about.html, '/en' → en.html, '/en/about' → en/about.html (Vercel cleanUrls)
 const outFile = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 const pages = STATIC_ROUTES.flatMap((route) => [
-	{ route, lang: 'tr' },
-	{ route: localizePath(route, 'en'), lang: 'en' },
+	{ route, lang: 'tr', hidden: HIDDEN_ROUTES.includes(route) },
+	{ route: localizePath(route, 'en'), lang: 'en', hidden: HIDDEN_ROUTES.includes(route) },
 ]);
 
 for (const { route, lang } of pages) {
@@ -42,6 +42,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages
+	.filter((page) => !page.hidden)
 	.map(({ route }) => {
 		const tr = `${COMPANY.site}${route.replace(/^\/en(?=\/|$)/, '') || '/'}`;
 		const en = `${COMPANY.site}${localizePath(tr.slice(COMPANY.site.length), 'en')}`;

@@ -15,7 +15,7 @@ export const COMPANY = {
 };
 
 // Hukuki metinlerin yürürlük/son güncelleme tarihi.
-export const LEGAL_UPDATED = { tr: '25 Aralık 2026', en: 'December 25, 2026' };
+export const LEGAL_UPDATED = { tr: '26 Aralık 2026', en: 'December 26, 2026' };
 
 // Yattil: 2-8. sınıf çocuklar için İngilizce uygulaması (geliştirme aşamasında). Hukuki metinler uygulamayı
 // buradan anar; ad değişirse yalnızca burayı güncelle.
@@ -308,5 +308,8 @@ export const APPS = [
 
 export const findApp = (id) => APPS.find((a) => a.id === id);
 
-// Önceden HTML'e çevrilen (prerender) ve sitemap'e giren sayfalar.
-export const STATIC_ROUTES = ['/', '/about', '/privacy', '/kvkk', '/terms', '/delete-account', ...APPS.map((a) => `/apps/${a.id}`)];
+// Yalnızca bağlantıyla gelinen sayfalar: arama sonuçlarına ve sitemap'e girmez.
+export const HIDDEN_ROUTES = ['/unsubscribe'];
+
+// Önceden HTML'e çevrilen (prerender) sayfalar; HIDDEN_ROUTES dışındakiler sitemap'e de girer.
+export const STATIC_ROUTES = ['/', '/about', '/privacy', '/kvkk', '/terms', '/delete-account', '/unsubscribe', ...APPS.map((a) => `/apps/${a.id}`)];
